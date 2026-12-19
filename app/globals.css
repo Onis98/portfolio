@@ -1,0 +1,312 @@
+/* Design tokens — values taken from the Figma file (Checkout Demo › Section 1). */
+
+/* Registered so theme changes cross-fade the page gradient and glows. */
+@property --wash {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --glow-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --glow-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-alt: #f5f5f5;
+  --text: #2a2a2a;
+  --text-muted: #878788;
+  --text-header: #000000;
+  --thumb-bg: #efefef;
+  --thumb-border: #e6e6e6;
+  --thumb-shadow: 0 1px 1px 0 #e2e2e2;
+  --badge-bg: #eaf2fd;   /* surface/semantics/info-bg */
+  --badge-text: #2f80ed; /* text/semantics/info-primary */
+  --icon-invert: 0;
+
+  /* Theme button + panel (from the Figma SVGs) */
+  --surface-bg: #ffffff;
+  --surface-border: #ededed;
+  --surface-inset: inset 0 -1px 1px rgba(123, 123, 123, 0.1);
+  --surface-lift: 0 0.5px 1px rgba(134, 134, 134, 0.25);
+  --surface-float: none;
+  --surface-filter: none;
+  --track-bg: #f6f6f6;
+  --swatch-ring: rgba(0, 0, 0, 0.16);
+  --glass-filter: none;
+
+  --wash: transparent;
+  --glow-1: transparent;
+  --glow-2: transparent;
+  color-scheme: light;
+}
+
+/* The design only shows Light; Dark is derived from its swatch (#2C2C2C). */
+[data-theme="dark"] {
+  --bg: #2c2c2c;
+  --bg-alt: #262626;
+  --text: #ededed;
+  --text-muted: #8f8f91;
+  --text-header: #ffffff;
+  --thumb-bg: #353535;
+  --thumb-border: #3d3d3d;
+  --thumb-shadow: none;
+  --badge-bg: rgba(47, 128, 237, 0.18);
+  --badge-text: #6ea8f5;
+  --icon-invert: 1;
+
+  --surface-bg: #363636;
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --surface-inset: inset 0 -1px 1px rgba(0, 0, 0, 0.25);
+  --surface-lift: 0 0.5px 1px rgba(0, 0, 0, 0.45);
+  --surface-float: 0 4px 16px rgba(0, 0, 0, 0.2);
+  --track-bg: #2e2e2e;
+  --swatch-ring: rgba(255, 255, 255, 0.35);
+  color-scheme: dark;
+}
+
+/*
+ * Glass themes. The page becomes a soft wash of the swatch gradient
+ * (light tone → dark tone) with two blurred glows, and surfaces turn to
+ * frosted glass.
+ */
+[data-theme="purple"],
+[data-theme="slate"] {
+  --text-header: #ffffff;
+  --thumb-bg: rgba(255, 255, 255, 0.06);
+  --thumb-border: rgba(255, 255, 255, 0.12);
+  --thumb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.18);
+  --badge-bg: rgba(255, 255, 255, 0.1);
+  --badge-text: #a9c8ff;
+  --icon-invert: 1;
+
+  --surface-bg: rgba(255, 255, 255, 0.08);
+  --surface-border: rgba(255, 255, 255, 0.18);
+  --surface-inset: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --surface-lift: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --surface-float: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.22);
+  --surface-filter: blur(20px) saturate(160%);
+  --track-bg: rgba(255, 255, 255, 0.06);
+  --swatch-ring: rgba(255, 255, 255, 0.55);
+  --glass-filter: blur(16px) saturate(150%);
+  color-scheme: dark;
+}
+
+[data-theme="purple"] {
+  --bg: #1e182e;
+  --bg-alt: #1a1528;
+  --text: #ece9f3;
+  --text-muted: #9d98b0;
+  --wash: rgba(131, 127, 149, 0.42);  /* #837F95 */
+  --glow-1: rgba(131, 127, 149, 0.5);
+  --glow-2: rgba(92, 70, 158, 0.38);
+}
+
+[data-theme="slate"] {
+  --bg: #18272e;
+  --bg-alt: #14222a;
+  --text: #e7eef0;
+  --text-muted: #97a8ad;
+  --wash: rgba(127, 144, 149, 0.42);  /* #7F9095 */
+  --glow-1: rgba(127, 144, 149, 0.5);
+  --glow-2: rgba(52, 112, 130, 0.38);
+}
+
+:root {
+  /* SF Pro on Apple devices; the closest system face elsewhere. */
+  --font-sans: "SF Pro Text", "SF Pro", -apple-system, BlinkMacSystemFont,
+    system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-caption: var(--font-geist), var(--font-sans);
+  /* Figma's 510 is SF Pro Medium = CSS 500. Non-Apple systems fall back to
+     faces whose 500 looks heavy, so they get Regular (see data-os in layout). */
+  --weight-body: 500;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --fade-duration: 600ms;
+  --theme-duration: 700ms;
+}
+
+html[data-os="other"] {
+  --weight-body: 400;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  transition: --wash var(--theme-duration) var(--ease-out),
+    --glow-1 var(--theme-duration) var(--ease-out),
+    --glow-2 var(--theme-duration) var(--ease-out);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-body);
+  font-synthesis-weight: none; /* never fake a bolder weight */
+  font-size: 15px;
+  line-height: 18px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--theme-duration) var(--ease-out),
+    color var(--theme-duration) var(--ease-out);
+}
+
+/* Fixed backdrop behind everything: gradient wash + two soft glows. Transparent in Light and Dark. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--wash) 0%, transparent 70%);
+}
+
+.backdrop::before,
+.backdrop::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  animation: drift 40s ease-in-out infinite alternate;
+}
+
+.backdrop::before {
+  top: -25vmax;
+  left: -15vmax;
+  width: 70vmax;
+  height: 70vmax;
+  background: radial-gradient(closest-side, var(--glow-1), transparent);
+}
+
+.backdrop::after {
+  right: -20vmax;
+  bottom: -30vmax;
+  width: 75vmax;
+  height: 75vmax;
+  background: radial-gradient(closest-side, var(--glow-2), transparent);
+  animation-delay: -20s;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(4vmax, 3vmax, 0);
+  }
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 200ms var(--ease-out);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--badge-text);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Muted italic emphasis from the design ("code", "agents", "Paga"). */
+em {
+  font-style: italic;
+  font-weight: var(--weight-body);
+  color: var(--text-muted);
+}
+
+.em-link {
+  font-style: italic;
+  font-weight: var(--weight-body);
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+
+.em-link:hover {
+  color: var(--text);
+}
+
+/* Body copy: 15px with 22px lines (Figma's 145% rounds to 22px), one blank line between paragraphs. */
+.prose {
+  line-height: 22px;
+}
+
+.prose p + p {
+  margin-top: 22px;
+}
+
+/* Fade + slight rise used for page entrances. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

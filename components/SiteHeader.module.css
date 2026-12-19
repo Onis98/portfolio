@@ -1,0 +1,18 @@
+/* Frame 18: left 32, top 33, width 1369 (of 1440) → 39px right inset */
+.header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  margin-top: 33px;
+  padding: 0 39px 0 32px;
+}
+
+@media (max-width: 760px) {
+  .header {
+    margin-top: 24px;
+    padding: 0 24px;
+  }
+}

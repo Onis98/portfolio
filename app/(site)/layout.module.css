@@ -1,0 +1,16 @@
+/*
+ * 702px column (portrait x389 → Experiments grid right edge x1091 in the
+ * 1440 frame). Left edge sits at 50% − 331px so it lands on x389 at 1440.
+ * Content starts at y147: 33 + 30 (header) + 84.
+ */
+.page {
+  width: min(702px, calc(100% - 48px));
+  margin-left: max(24px, calc(50% - 331px));
+  padding: 84px 0 120px;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding-top: 56px;
+  }
+}

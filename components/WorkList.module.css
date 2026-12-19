@@ -1,0 +1,63 @@
+/* Frame 10 (2026) at x591, y530 · Frame 9 (2025) at x653, y717 */
+.work {
+  margin: 24px 0 0 202px; /* text column */
+}
+
+.year + .year {
+  margin-top: 37px;
+  margin-left: 62px; /* the design offsets 2025 to sit under "Experiments" */
+}
+
+.yearLabel {
+  color: var(--text-muted);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.item a:hover {
+  color: var(--text-muted);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.item a.muted:hover {
+  color: var(--text);
+}
+
+/* Paga DS "Caption sm / Caption Regular" on info tokens */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-family: var(--font-caption);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.48px;
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  transition: background-color var(--theme-duration) var(--ease-out),
+    color var(--theme-duration) var(--ease-out);
+}
+
+@media (max-width: 760px) {
+  .work {
+    margin-left: 0;
+  }
+}

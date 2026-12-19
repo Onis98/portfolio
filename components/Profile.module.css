@@ -1,0 +1,96 @@
+/*
+ * Measured from the 1440px "home" frame:
+ * portrait 177×181 at x389 · text column at x591 (25px gutter)
+ * name y147 · role y172 · bio y218 · Connect y368 · My Stack y417 · nav y488
+ */
+.profile {
+  display: grid;
+  grid-template-columns: 177px minmax(0, 1fr);
+  column-gap: 25px;
+  animation: fade-up var(--fade-duration) var(--ease-out) both;
+}
+
+.portrait {
+  grid-row: 1;
+  align-self: start;
+  width: 177px;
+  height: 181px;
+  overflow: hidden;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.intro,
+.row,
+.nav {
+  grid-column: 2;
+}
+
+.role {
+  margin-top: 7px;
+}
+
+.bio {
+  max-width: 455px;
+  margin-top: 28px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  row-gap: 8px;
+}
+
+.row a:hover {
+  color: var(--text-muted);
+}
+
+.label {
+  color: var(--text-muted);
+}
+
+.connect {
+  margin-top: 40px;
+}
+
+.stack {
+  margin-top: 31px;
+  column-gap: 16px;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav {
+  margin-top: 53px;
+}
+
+@media (max-width: 760px) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portrait {
+    grid-row: auto;
+    width: 120px;
+    height: auto;
+    aspect-ratio: 177 / 181;
+    margin-bottom: 24px;
+  }
+
+  .intro,
+  .row,
+  .nav {
+    grid-column: 1;
+  }
+}
