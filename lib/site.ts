@@ -5,13 +5,13 @@
 
 /**
  * The site's public address, for links that must be absolute (canonical
- * URLs, the sitemap, social previews). Set NEXT_PUBLIC_SITE_URL once there's
- * a domain; until then Vercel's production address is used, then localhost.
+ * URLs, the sitemap, social previews). Vercel production builds use the
+ * domain; NEXT_PUBLIC_SITE_URL overrides it, and local builds use localhost.
  */
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  (process.env.VERCEL_ENV === "production"
+    ? "https://www.onis.design"
     : "http://localhost:3000")
 ).replace(/\/$/, "");
 
