@@ -71,7 +71,7 @@ export const work: WorkYear[] = [
       { title: "Direct Debit", slug: "direct-debit" },
       { title: "Card Issuance", slug: "card-issuance", beta: true },
       { title: "Gap Design system", slug: "gap-design-system" },
-      { title: "Paypal", slug: "paypal", beta: true },
+      { title: "Paga X Paypal", slug: "paypal", beta: true },
       { title: "Multi-currency & stablecoin accounts", slug: "multi-currency-stablecoin-accounts" },
     ],
   },
