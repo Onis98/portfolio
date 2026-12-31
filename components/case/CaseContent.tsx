@@ -32,6 +32,7 @@ export function Section({ title, children }: { title: string; children: React.Re
  *   width={…}:   a narrower figure (e.g. 380)
  *   ratio="1178 / 772": keep the image's own shape (no cropping) at any width
  *   fit="contain": show the whole image, smaller, on the thumbnail grey
+ *   fit="top":   on the grey, in from the top and sides, cut off by the bottom edge
  *   expand:      a white button (bottom right) that opens the image in a modal
  *   priority:    load straight away (the first figure on a page); others wait
  *                until they're near the window
@@ -57,7 +58,7 @@ export function Figure({
   video?: string;
   poster?: string;
   ratio?: string;
-  fit?: "contain";
+  fit?: "contain" | "top";
   expand?: boolean;
   priority?: boolean;
   alt?: string;
@@ -72,7 +73,7 @@ export function Figure({
   return (
     <figure className={`${styles.figure} ${size ? styles[size] : ""}`} style={style}>
       <div
-        className={`${styles.frame} ${fit === "contain" ? styles.contain : ""}`}
+        className={`${styles.frame} ${fit ? styles[fit] : ""}`}
         style={ratio ? { aspectRatio: ratio, height: "auto" } : undefined}
       >
         {video ? (

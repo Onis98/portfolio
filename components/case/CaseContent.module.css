@@ -72,7 +72,8 @@
 }
 
 /* Straight after a heading, the heading's blank line is the gap. */
-.heading + .figure {
+.heading + .figure,
+.heading + .callout {
   margin-top: 0;
 }
 
@@ -99,6 +100,15 @@
 .contain img {
   object-fit: contain;
   padding: 24px;
+}
+
+/* fit="top": on the grey, in from the top (6.3% of the width) and the sides
+   (4.8%), running off the bottom edge; the insets scale with the frame. Crop
+   the file to the shape left inside so the expanded view shows the same area. */
+.top img {
+  object-fit: cover;
+  object-position: top center;
+  padding: 6.3% 4.8% 0;
 }
 
 /* Expand: white, icon only, subtle shadow, 12px in from the bottom-right corner. */

@@ -1,6 +1,7 @@
 {/*
   Multi-currency & stablecoin accounts case study. IN PROGRESS: all the text
-  is in; the media is still to come (grey thumbnails), and the intro still
+  is in; the first thumbnail has its video, the rest of the media is still to
+  come (grey thumbnails), and the intro still
   needs who I worked with and how long it took.
 
   Write it like a document. Available without importing:
@@ -13,6 +14,7 @@
       src="/images/…" alt="…"        the real image (put files in public/images)
       video="/videos/…" poster="…"    a silent looping recording (files in public/videos)
       fit="contain" expand           whole image, smaller, with an expand button
+      fit="top"                      in from the top and sides, cut off at the bottom
       priority                       load at once (only the first figure on the page)
     <Callout emoji="🥅">…</Callout>   the grey "Goal" box
     <Gallery>…</Gallery>             figures in a row that slides sideways
@@ -27,8 +29,13 @@ export const title = "Multi-currency & stablecoin accounts";
 I designed multi-currency and stablecoin accounts for the Paga Business Portal, so a business can hold, fund, convert and withdraw NGN, USD, GBP, USDT, USDC and USD on Sui in one place.
 </Intro>
 
-{/* To come: a shot of the Accounts page with the currency tabs open. */}
-<Figure size="hero" priority />
+<Figure
+  size="hero"
+  priority
+  video="/videos/multi-currency.mp4"
+  poster="/videos/multi-currency-poster.jpg"
+  alt="Screen recording of the Paga Business Portal: opening a USD account from the dashboard, getting its bank details, then browsing the currency tabs on the Accounts page"
+/>
 
 <Section title="Context">
 
@@ -42,22 +49,26 @@ The portal was built for one currency. Everything, from the balance to the dashb
 
 Stablecoins made it trickier, because things like chains, wallet addresses and network fees are new to a lot of finance teams. And on top of that, we had to work around KYC tiers, USD limits and rates that keep changing.
 
-<Figure size="hero" />
+<Figure
+  size="hero"
+  src="/images/multi-currency-old-dashboard.webp"
+  ratio="1126 / 441"
+  fit="top"
+  expand
+  alt="The old Paga Business Portal dashboard, with a naira balance card, a Connect your PayPal account card and a separate USD balance card"
+/>
 
 </Section>
 
 <Section title="Goal">
 
-I wanted a business to be able to hold, view, fund, withdraw and convert across NGN, USD, GBP, USDT, USDC and USD on Sui, all in one place. It also had to stay simple for businesses that only use naira. And it had to feel like it was always part of the portal, so I built everything with our design system, Gap.
+<Callout emoji="🥅">Let businesses hold, fund, convert and withdraw every currency in one place, while keeping it simple for those who only use naira.</Callout>
 
 </Section>
 
 <Section title="Approach">
 
 First, I went through the existing portal and noted every place that only worked for naira. Then I listed what businesses actually needed to do: check balances, open an account, fund it, convert, withdraw and keep track of activity. I mapped those out as user flows before touching any screens.
-
-{/* To come: the user-flow diagrams. */}
-<Figure size="wide" />
 
 I kept three rules in mind the whole time:
 
