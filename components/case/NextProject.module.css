@@ -1,0 +1,137 @@
+/*
+ * The foot of a case study: full window width, with a grey linear wash that
+ * deepens as the reader pulls past the bottom (--pull, 0 → 1, set in
+ * NextProject.tsx). The pill sits at its top, centred on the text column.
+ */
+.next {
+  --pull: 0;
+  /* The wash: a grey from the text colour (light themes) */
+  --wash: var(--text);
+  --wash-mid: 7%;
+  --wash-end: 12%;
+  --wash-rest: 0.75; /* how much of the wash shows before any pull */
+  --next-pill: var(--pill-bg);
+  position: relative;
+  height: 56vh;
+  min-height: 320px;
+  margin-top: -40px; /* tucks into the page's bottom padding */
+  padding-top: 24px;
+}
+
+.next::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--wash) var(--wash-mid), transparent) 70%,
+    color-mix(in srgb, var(--wash) var(--wash-end), transparent) 100%
+  );
+  opacity: calc(var(--wash-rest) + var(--pull) * (1 - var(--wash-rest)));
+  transform-origin: bottom;
+  transform: scaleY(calc(1 + var(--pull) * 0.15));
+  transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out),
+    background var(--theme-duration) var(--ease-out);
+}
+
+/* Dark: the wash darkens to #000000 at 70% opacity at the base, and the pill is near-black as in the reference. */
+:global([data-theme="dark"]) .next {
+  --wash: #000;
+  --wash-mid: 44%;
+  --wash-end: 70%; /* #000000 at 70% at the very base */
+  --wash-rest: 1;
+  --next-pill: #161617;
+}
+
+/* Same frame and columns as the page above, so the pill lines up with the text. */
+.frame {
+  position: relative;
+  width: min(1186px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* The pill, centred on the 566px text column */
+.pillRow {
+  display: flex;
+  width: 566px;
+  max-width: 100%;
+  justify-content: center;
+  margin-left: 320px; /* sidebar 235 + gap 85 */
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+
+/* Rises in once the reader gets here */
+.next[data-shown] .pillRow {
+  opacity: 1;
+  transform: translateY(calc(var(--pull) * 10px));
+  transition: opacity 600ms var(--ease-out), transform 300ms var(--ease-out);
+}
+
+/*
+ * Dark pill (as in the reference): 40px tall, fully round, a hairline edge,
+ * white title, grey ↓.
+ */
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 14px 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: var(--next-pill);
+  color: #fff;
+  font-size: 15px;
+  line-height: 18px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 16px rgba(0, 0, 0, 0.1);
+  -webkit-backdrop-filter: var(--surface-filter);
+  backdrop-filter: var(--surface-filter);
+  transition: background-color var(--theme-duration) var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.pill:hover {
+  transform: translateY(-1px);
+}
+
+.pill:active {
+  transform: scale(0.97);
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--badge-text);
+  outline-offset: 2px;
+}
+
+.pillTitle {
+  white-space: nowrap;
+}
+
+.arrow {
+  color: #a1a1a6;
+  transform: translateY(calc(var(--pull) * 3px));
+  transition: transform 250ms var(--ease-out);
+}
+
+.pill:hover .arrow {
+  transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillRow,
+  .next[data-shown] .pillRow {
+    transform: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .pillRow {
+    width: 100%;
+    margin-left: 0;
+  }
+}

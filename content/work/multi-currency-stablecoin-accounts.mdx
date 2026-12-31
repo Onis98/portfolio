@@ -1,0 +1,179 @@
+{/*
+  Multi-currency & stablecoin accounts case study. IN PROGRESS: all the text
+  is in; the media is still to come (grey thumbnails), and the intro still
+  needs who I worked with and how long it took.
+
+  Write it like a document. Available without importing:
+    <Intro>…</Intro>                 short summary under the title
+    <Section title="…">…</Section>     a titled part; its title goes in the sidebar
+    <Figure />                       image block (grey placeholder until it has a src)
+      size="hero"                    631×347, 43px left of the text
+      size="wide"                    826×347, 150px left of the text
+      caption="…"                    grey italic caption underneath
+      src="/images/…" alt="…"        the real image (put files in public/images)
+      video="/videos/…" poster="…"    a silent looping recording (files in public/videos)
+      fit="contain" expand           whole image, smaller, with an expand button
+      priority                       load at once (only the first figure on the page)
+    <Callout emoji="🥅">…</Callout>   the grey "Goal" box
+    <Gallery>…</Gallery>             figures in a row that slides sideways
+  "### …" is a sub-heading inside a section (not in the sidebar).
+  *italic* gives the grey italic; [text](url) gives the underlined link;
+  "- " starts a bulleted list.
+*/}
+
+export const title = "Multi-currency & stablecoin accounts";
+
+<Intro>
+I designed multi-currency and stablecoin accounts for the Paga Business Portal, so a business can hold, fund, convert and withdraw NGN, USD, GBP, USDT, USDC and USD on Sui in one place.
+</Intro>
+
+{/* To come: a shot of the Accounts page with the currency tabs open. */}
+<Figure size="hero" priority />
+
+<Section title="Context">
+
+A lot of the businesses on Paga get paid in, or need to pay out in, something other than naira. Most of them were keeping dollars somewhere else, going through exchangers, or holding stablecoins on other apps. We saw a chance to bring all of that into the portal they already use.
+
+</Section>
+
+<Section title="Problem">
+
+The portal was built for one currency. Everything, from the balance to the dashboard to the activity list, assumed naira. So there was no one place where a business could see all its money, move it or convert it.
+
+Stablecoins made it trickier, because things like chains, wallet addresses and network fees are new to a lot of finance teams. And on top of that, we had to work around KYC tiers, USD limits and rates that keep changing.
+
+<Figure size="hero" />
+
+</Section>
+
+<Section title="Goal">
+
+I wanted a business to be able to hold, view, fund, withdraw and convert across NGN, USD, GBP, USDT, USDC and USD on Sui, all in one place. It also had to stay simple for businesses that only use naira. And it had to feel like it was always part of the portal, so I built everything with our design system, Gap.
+
+</Section>
+
+<Section title="Approach">
+
+First, I went through the existing portal and noted every place that only worked for naira. Then I listed what businesses actually needed to do: check balances, open an account, fund it, convert, withdraw and keep track of activity. I mapped those out as user flows before touching any screens.
+
+{/* To come: the user-flow diagrams. */}
+<Figure size="wide" />
+
+I kept three rules in mind the whole time:
+
+- Only show what matters for the currency you’re looking at.
+- Reuse the same components everywhere.
+- Make anything involving money feel safe.
+
+</Section>
+
+<Section title="Solutions">
+
+The work came together in eight parts.
+
+### One home for every currency
+
+I made the Accounts page the home for every currency, with tabs to switch between them and breadcrumbs so you always know where you are.
+
+<Figure size="hero" />
+
+### Seeing your money quickly
+
+Balance cards show what each account holds, and an “Add account” card sits alongside them. A new account shows a clear empty state until there’s activity, and the Recent activity list has a filter.
+
+<Figure size="hero" />
+
+### Opening a new account
+
+I designed the flow for opening a USD or stablecoin account. The USD limit banner asks for KYC only when it’s actually needed.
+
+<Figure size="hero" />
+
+### Moving money
+
+Funding and withdrawing sit side by side, with Withdraw on the left and Fund on the right. Account details open in a side panel so you don’t lose your place, and you pick a blockchain network only when you need to.
+
+<Figure size="hero" />
+
+### Converting
+
+Converting starts with a currency picker, shows the rate clearly, and ends with a review step before you confirm. The aim was for converting to feel clear and safe.
+
+<Figure size="hero" />
+
+### Keeping people safe
+
+The smaller details protect users:
+
+- Limits and statuses, always visible.
+- Copying a wallet address or account number in one tap.
+- Confirmation steps before money moves.
+- Helpful error and empty states.
+
+<Figure size="hero" />
+
+### The sidebar
+
+I redesigned the sidebar too: an account manager card, a collapsed version, scrolling, and features that stay grouped even when the sidebar is closed.
+
+<Figure size="hero" />
+
+### Keeping it consistent
+
+Finally, I cleaned up every table so they all follow one style, with 45px headers, 48px rows and the same border colour. I also used one Status badge for every status and matched icon weights across the portal.
+
+<Figure size="hero" />
+
+</Section>
+
+<Section title="Iterations">
+
+Each change, before and after.
+
+### Limit banner and back buttons
+
+I moved the dark USD limit banner inside its card and made the back buttons icon-only.
+
+<Gallery>
+  <Figure caption="Before" />
+  <Figure caption="After" />
+</Gallery>
+
+### Account manager card
+
+This went through a few rounds. Long names now wrap instead of getting cut off. Contact details show up below the buttons instead of above them. Only the email has a copy button, not the phone number.
+
+<Gallery>
+  <Figure caption="Before" />
+  <Figure caption="After" />
+</Gallery>
+
+### Sidebar
+
+I rebuilt the top section and made collapsing it one smooth movement instead of a few jumpy steps. I also hid the dropdown arrows when it’s collapsed, tidied up the scrollbar and switched the icons from Light to Regular so they’re easier to see.
+
+<Gallery>
+  <Figure caption="Before" />
+  <Figure caption="After" />
+</Gallery>
+
+### Tables
+
+The tables went from many slightly different versions to one system.
+
+<Gallery>
+  <Figure caption="Before" />
+  <Figure caption="After" />
+</Gallery>
+
+</Section>
+
+<Section title="Reflections">
+
+This project meant designing around money that a lot of people find confusing, like stablecoins.
+
+I’m still figuring out two things: how much to explain about blockchain networks, and how to show rates that keep moving.
+
+Next up is testing with real users, adding more currencies, and helping businesses get comfortable with the feature.
+
+</Section>

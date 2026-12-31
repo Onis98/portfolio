@@ -7,7 +7,6 @@
   display: grid;
   grid-template-columns: 177px minmax(0, 1fr);
   column-gap: 25px;
-  animation: fade-up var(--fade-duration) var(--ease-out) both;
 }
 
 .portrait {

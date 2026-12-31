@@ -29,7 +29,9 @@
   --thumb-shadow: 0 1px 1px 0 #e2e2e2;
   --badge-bg: #eaf2fd;   /* surface/semantics/info-bg */
   --badge-text: #2f80ed; /* text/semantics/info-primary */
+  --cursor: #2f80ed; /* name-tag cursor */
   --icon-invert: 0;
+  --pill-bg: #1c1c1e; /* "next project" pill */
 
   /* Theme button + panel (from the Figma SVGs) */
   --surface-bg: #ffffff;
@@ -40,7 +42,14 @@
   --surface-filter: none;
   --track-bg: #f6f6f6;
   --swatch-ring: rgba(0, 0, 0, 0.16);
+  --tab-line: #e8e8ec;
   --glass-filter: none;
+  --track-edge: none;
+  --control-bg: #f2f2f2;
+  --control-bg-hover: #e9e9e9;
+  --chip-bg: #e8e8e8;
+  --chip-bg-hover: #dedede;
+  --chip-text: #464646;
 
   --wash: transparent;
   --glow-1: transparent;
@@ -60,6 +69,8 @@
   --thumb-shadow: none;
   --badge-bg: rgba(47, 128, 237, 0.18);
   --badge-text: #6ea8f5;
+  --cursor: #2f80ed; /* name-tag cursor */
+  --pill-bg: #3a3a3c;
   --icon-invert: 1;
 
   --surface-bg: #363636;
@@ -69,32 +80,49 @@
   --surface-float: 0 4px 16px rgba(0, 0, 0, 0.2);
   --track-bg: #2e2e2e;
   --swatch-ring: rgba(255, 255, 255, 0.35);
+  --tab-line: rgba(255, 255, 255, 0.14);
+  --control-bg: rgba(255, 255, 255, 0.08);
+  --control-bg-hover: rgba(255, 255, 255, 0.13);
+  --chip-bg: rgba(255, 255, 255, 0.08);
+  --chip-bg-hover: rgba(255, 255, 255, 0.14);
+  --chip-text: #cfcfcf;
   color-scheme: dark;
 }
 
 /*
- * Glass themes. The page becomes a soft wash of the swatch gradient
- * (light tone → dark tone) with two blurred glows, and surfaces turn to
- * frosted glass.
+ * Glass themes: Purple, Slate, Violet, Amber. The page takes the theme's
+ * background (a wash with two soft glows for Purple and Slate, the still
+ * reference gradients for Violet and Amber), and the theme button, its panel
+ * and the swatch strip turn to frosted glass tinted with the theme's colour
+ * (--glass-tint, set per theme below). Each also sets its own Beta tag
+ * accent (--badge-bg / --badge-text); Light and Dark keep the blue.
  */
 [data-theme="purple"],
-[data-theme="slate"] {
+[data-theme="slate"],
+[data-theme="violet"],
+[data-theme="amber"] {
+  --pill-bg: rgba(255, 255, 255, 0.14);
   --text-header: #ffffff;
   --thumb-bg: rgba(255, 255, 255, 0.06);
   --thumb-border: rgba(255, 255, 255, 0.12);
   --thumb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.18);
-  --badge-bg: rgba(255, 255, 255, 0.1);
-  --badge-text: #a9c8ff;
   --icon-invert: 1;
 
-  --surface-bg: rgba(255, 255, 255, 0.08);
-  --surface-border: rgba(255, 255, 255, 0.18);
-  --surface-inset: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --surface-lift: 0 2px 8px rgba(0, 0, 0, 0.2);
-  --surface-float: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.22);
-  --surface-filter: blur(20px) saturate(160%);
-  --track-bg: rgba(255, 255, 255, 0.06);
-  --swatch-ring: rgba(255, 255, 255, 0.55);
+  --surface-bg: var(--glass-tint);
+  --surface-border: rgba(255, 255, 255, 0.22);
+  --surface-inset: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 1px rgba(0, 0, 0, 0.12);
+  --surface-lift: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --surface-float: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 30px rgba(0, 0, 0, 0.28);
+  --surface-filter: blur(24px) saturate(180%);
+  --track-bg: rgba(255, 255, 255, 0.07);
+  --track-edge: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12), inset 0 1px 2px rgba(0, 0, 0, 0.15);
+  --control-bg: rgba(255, 255, 255, 0.1);
+  --control-bg-hover: rgba(255, 255, 255, 0.16);
+  --chip-bg: rgba(255, 255, 255, 0.1);
+  --chip-bg-hover: rgba(255, 255, 255, 0.17);
+  --chip-text: rgba(255, 255, 255, 0.85);
+  --swatch-ring: rgba(255, 255, 255, 0.6);
+  --tab-line: rgba(255, 255, 255, 0.22);
   --glass-filter: blur(16px) saturate(150%);
   color-scheme: dark;
 }
@@ -104,6 +132,10 @@
   --bg-alt: #1a1528;
   --text: #ece9f3;
   --text-muted: #9d98b0;
+  --glass-tint: rgba(160, 150, 200, 0.16);
+  --badge-bg: rgba(170, 158, 220, 0.22);
+  --badge-text: #d0c6f2;
+  --cursor: #7f63db; /* name-tag cursor */
   --wash: rgba(131, 127, 149, 0.42);  /* #837F95 */
   --glow-1: rgba(131, 127, 149, 0.5);
   --glow-2: rgba(92, 70, 158, 0.38);
@@ -114,22 +146,65 @@
   --bg-alt: #14222a;
   --text: #e7eef0;
   --text-muted: #97a8ad;
+  --glass-tint: rgba(150, 185, 195, 0.15);
+  --badge-bg: rgba(140, 190, 202, 0.2);
+  --badge-text: #b4dbe3;
+  --cursor: #2c8597; /* name-tag cursor */
   --wash: rgba(127, 144, 149, 0.42);  /* #7F9095 */
   --glow-1: rgba(127, 144, 149, 0.5);
   --glow-2: rgba(52, 112, 130, 0.38);
 }
 
+/* Violet and Amber: the reference visuals (see "Aura") */
+[data-theme="violet"] {
+  --bg: #15141f;
+  --bg-alt: #121119;
+  --text: #f1eff8;
+  --text-muted: #b1acc8;
+  --glass-tint: rgba(150, 140, 255, 0.16);
+  --badge-bg: rgba(126, 118, 245, 0.3);
+  --badge-text: #cdc6ff;
+  --cursor: #6a5cf0; /* name-tag cursor */
+}
+
+[data-theme="amber"] {
+  --bg: #1a0b03;
+  --bg-alt: #140802;
+  --text: #fbf1e8;
+  --text-muted: #d2b09a;
+  --glass-tint: rgba(255, 165, 105, 0.14);
+  --badge-bg: rgba(255, 150, 70, 0.22);
+  --badge-text: #ffc995;
+  --cursor: #d9631e; /* name-tag cursor */
+}
+
 :root {
-  /* SF Pro on Apple devices; the closest system face elsewhere. */
-  --font-sans: "SF Pro Text", "SF Pro", -apple-system, BlinkMacSystemFont,
-    system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-caption: var(--font-geist), var(--font-sans);
+  /*
+   * SF Pro Rounded (Figma). "SF Pro Rounded" is used where it's installed;
+   * ui-rounded is Apple's rounded system face, which Safari offers on every
+   * Mac, iPhone and iPad. Elsewhere (Chrome without the font installed,
+   * Windows, Android) it falls back to the regular system face. Apple's
+   * licence doesn't allow serving the font from the site itself.
+   */
+  --font-sans: "SF Pro Rounded", ui-rounded, "SF Pro Text", "SF Pro", -apple-system,
+    BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-caption: var(--font-sans); /* "Beta": SF Pro Rounded Regular */
   /* Figma's 510 is SF Pro Medium = CSS 500. Non-Apple systems fall back to
      faces whose 500 looks heavy, so they get Regular (see data-os in layout). */
   --weight-body: 500;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --fade-duration: 600ms;
+
+  /* Load animation */
+  --load-delay: 2000ms;      /* pause before anything appears */
+  --reveal-blur: 8px;
+  --reveal-offset: 20px;     /* content rises from 20px below */
+  --reveal-duration: 1300ms;
+  --ease-reveal: cubic-bezier(0.33, 1, 0.68, 1); /* gentle ease-out */
+  --header-offset: -64px;    /* header drops in from above the frame */
+  --header-duration: 1100ms;
+  --header-stagger: 150ms;
   --theme-duration: 700ms;
 }
 
@@ -160,13 +235,25 @@ body {
   font-synthesis-weight: none; /* never fake a bolder weight */
   font-size: 15px;
   line-height: 18px;
+  /* Nothing scrolls sideways: the theme tray waits just off the right edge,
+     and case-study galleries run to the window's edge. */
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--theme-duration) var(--ease-out),
     color var(--theme-duration) var(--ease-out);
 }
 
-/* Fixed backdrop behind everything: gradient wash + two soft glows. Transparent in Light and Dark. */
+/* Case-study pages sit on the alternate background (#F5F5F5 in Light) */
+body:has([data-page="case"]) {
+  background-color: var(--bg-alt);
+}
+
+/*
+ * Fixed backdrop behind everything. Purple and Slate: a gradient wash and two
+ * soft glows. Violet and Amber: their aura, full screen. All still; nothing
+ * shows in Light and Dark.
+ */
 .backdrop {
   position: fixed;
   inset: 0;
@@ -181,7 +268,6 @@ body {
   content: "";
   position: absolute;
   border-radius: 50%;
-  animation: drift 40s ease-in-out infinite alternate;
 }
 
 .backdrop::before {
@@ -198,16 +284,86 @@ body {
   width: 75vmax;
   height: 75vmax;
   background: radial-gradient(closest-side, var(--glow-2), transparent);
-  animation-delay: -20s;
 }
 
-@keyframes drift {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(4vmax, 3vmax, 0);
-  }
+/* ---------- Aura ------------------------------------------------------- */
+
+/*
+ * components/Aura.tsx. A still, grainy colour field after the two reference
+ * visuals, built from soft radial gradients so it scales from the 18px
+ * swatch to the full page.
+ */
+.aura {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Film grain, as in the references */
+.aura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: var(--grain-size, 160px);
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Violet: lavender-pink light top left, ringed by violet-blue, a dark hollow top right */
+.aura--violet {
+  background:
+    radial-gradient(48% 36% at 16% 20%, #e2afe8 0%, rgba(226, 175, 232, 0.65) 45%, transparent 100%),
+    radial-gradient(38% 30% at 84% 16%, #121019 0%, rgba(18, 16, 25, 0.7) 50%, transparent 100%),
+    radial-gradient(72% 46% at 30% 44%, #5d5ae4 0%, rgba(93, 90, 228, 0.6) 50%, transparent 100%),
+    radial-gradient(52% 40% at 86% 56%, #4447c9 0%, transparent 100%),
+    #15141f;
+}
+
+/* Amber: near-black falling into burnt orange, brightest at the bottom left */
+.aura--amber {
+  background:
+    radial-gradient(75% 32% at 18% 100%, rgba(252, 190, 105, 0.9) 0%, transparent 100%),
+    radial-gradient(55% 30% at 92% 86%, rgba(240, 96, 26, 0.7) 0%, transparent 100%),
+    linear-gradient(
+      to bottom,
+      #050302 0%,
+      #170a03 18%,
+      #331404 34%,
+      #5e2405 48%,
+      #9a3a0a 60%,
+      #d1510f 71%,
+      #ec7123 82%,
+      #f69a45 92%,
+      #fab35e 100%
+    );
+}
+
+/* Full-page version: cross-fades with the theme; a dark veil keeps text readable */
+.backdrop .aura {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--theme-duration) var(--ease-out),
+    visibility 0s linear var(--theme-duration);
+}
+
+.backdrop .aura::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #0c0c12;
+  opacity: 0.35;
+}
+
+[data-theme="violet"] .backdrop .aura--violet,
+[data-theme="amber"] .backdrop .aura--amber {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--theme-duration) var(--ease-out);
 }
 
 h1,
@@ -260,20 +416,28 @@ img {
   white-space: nowrap;
 }
 
-/* Muted italic emphasis from the design ("code", "agents", "Paga"). */
+/* Muted emphasis from the design ("code", "agents"): upright, as SF Pro
+   Rounded has no italic. */
 em {
-  font-style: italic;
+  font-style: normal;
   font-weight: var(--weight-body);
   color: var(--text-muted);
 }
 
+/*
+ * Inline links (Paga, Pagaengine): the same 2px --tab-line as the active tab,
+ * drawn as a background so it runs unbroken under descenders like the "g".
+ * The 3px bottom padding puts it about 5px below the baseline.
+ */
 .em-link {
-  font-style: italic;
+  font-style: normal;
   font-weight: var(--weight-body);
   color: var(--text-muted);
-  text-decoration: underline;
-  text-decoration-thickness: from-font;
-  text-underline-position: from-font;
+  text-decoration: none;
+  padding-bottom: 3px;
+  background: linear-gradient(var(--tab-line), var(--tab-line)) no-repeat left bottom / 100% 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .em-link:hover {
@@ -282,23 +446,62 @@ em {
 
 /* Body copy: 15px with 22px lines (Figma's 145% rounds to 22px), one blank line between paragraphs. */
 .prose {
-  line-height: 22px;
+  line-height: var(--prose-line, 22px);
 }
 
 .prose p + p {
-  margin-top: 22px;
+  margin-top: var(--prose-line, 22px);
 }
 
-/* Fade + slight rise used for page entrances. */
-@keyframes fade-up {
+/* ---------- Load animation -------------------------------------------- */
+
+/*
+ * First load: a --load-delay pause, then
+ *   · the main content rises into place from 20px below, fading in from blurred,
+ *   · the header drops into the frame from above, just after.
+ * All use "backwards" fill so nothing stays applied afterwards: a leftover
+ * filter or transform would stop the glass surfaces from frosting the page.
+ */
+@keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    filter: blur(var(--reveal-blur));
+    transform: translateY(var(--reveal-offset));
   }
   to {
     opacity: 1;
-    transform: none;
+    filter: blur(0);
+    transform: translateY(0);
   }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(var(--header-offset));
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+/* Main content on first load */
+.reveal-load {
+  animation: reveal var(--reveal-duration) var(--ease-reveal) var(--load-delay) backwards;
+}
+
+/* Section content after a client-side navigation: no long wait */
+.reveal-nav {
+  animation: reveal 700ms var(--ease-out) 60ms backwards;
+}
+
+/* Header (Sound + theme picker) on first load */
+.header-enter {
+  animation: drop-in var(--header-duration) var(--ease-reveal)
+    calc(var(--load-delay) + var(--header-stagger)) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -308,5 +511,14 @@ em {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* The name-tag cursor (components/Cursor) replaces the system cursor on
+   mouse/trackpad devices, once it has appeared. */
+@media (hover: hover) and (pointer: fine) {
+  html[data-cursor="on"],
+  html[data-cursor="on"] * {
+    cursor: none !important;
   }
 }

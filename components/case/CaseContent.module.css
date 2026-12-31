@@ -1,0 +1,339 @@
+/*
+ * Figma: Work Internal page (Paga Direct Debit). Text column at x447, body
+ * 15px Regular on --prose-line (25px) lines, up to 566px wide; headings 15px Medium with a blank line (less 4px)
+ * under them; sections 44px apart; images 28px from the text.
+ */
+
+.intro {
+  max-width: 501px;
+  margin-top: 24px;
+  font-weight: 400;
+}
+
+.section {
+  margin-top: 44px;
+  scroll-margin-top: 40px;
+  font-weight: 400;
+}
+
+.section p,
+.section ul {
+  max-width: 566px;
+}
+
+/* Heading: 15px Medium, text colour, one blank line below */
+.heading {
+  margin-bottom: calc(var(--prose-line, 22px) - 4px);
+  color: var(--text);
+  font-size: 15px;
+  line-height: var(--prose-line, 22px);
+  font-weight: var(--weight-body);
+  transition: color var(--theme-duration) var(--ease-out);
+}
+
+/* Sub-headings inside a section ("### …"): the heading's style, set apart
+   from the text above; they don't go in the sidebar. */
+.section h3 {
+  max-width: 566px;
+  margin: 40px 0 4px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: var(--prose-line, 22px);
+  font-weight: var(--weight-body);
+}
+
+.heading + h3,
+.section h3:first-child {
+  margin-top: 0;
+}
+
+/* Bulleted lists: discs, 22.5px indent */
+.section ul {
+  list-style: disc;
+  padding-left: 22.5px;
+}
+
+.section p + ul,
+.section ul + p {
+  margin-top: var(--prose-line, 22px);
+}
+
+.section li::marker {
+  color: var(--text);
+}
+
+/* ---------- Figures ---------- */
+
+.figure {
+  --figure-w: 501px;
+  width: var(--figure-w);
+  max-width: 100%;
+  margin: 28px 0;
+}
+
+/* Straight after a heading, the heading's blank line is the gap. */
+.heading + .figure {
+  margin-top: 0;
+}
+
+/* Image thumbnail: #EFEFEF, 1px #E6E6E6, r8, 0 1px 1px #E2E2E2 */
+.frame {
+  position: relative;
+  overflow: hidden;
+  height: var(--figure-h, 298px);
+  border: 1px solid var(--thumb-border);
+  border-radius: 8px;
+  background: var(--thumb-bg);
+  box-shadow: var(--thumb-shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  transition: background-color var(--theme-duration) var(--ease-out),
+    border-color var(--theme-duration) var(--ease-out);
+}
+
+.frame img {
+  object-fit: cover;
+}
+
+/* fit="contain": the whole image, smaller, on the thumbnail grey. */
+.contain img {
+  object-fit: contain;
+  padding: 24px;
+}
+
+/* Expand: white, icon only, subtle shadow, 12px in from the bottom-right corner. */
+.expand {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #2a2a2a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.expand:hover {
+  transform: scale(1.06);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.expand:active {
+  transform: scale(0.96);
+}
+
+.expand:focus-visible {
+  outline: 2px solid var(--badge-text);
+  outline-offset: 2px;
+}
+
+/* Expanded image: a larger panel on the thumbnail grey, over a dimmed page. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.lightboxBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.32);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.lightboxPanel {
+  position: relative;
+  width: min(1200px, 100%);
+  max-height: 100%;
+  padding: 56px 32px 24px;
+}
+
+/* The panel's grey sits on the page colour, so glass themes stay opaque. */
+.lightboxSurface {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--thumb-border);
+  border-radius: 16px;
+  background: linear-gradient(var(--thumb-bg), var(--thumb-bg)), var(--bg);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+}
+
+.lightboxImage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 64px - 56px - 24px - 40px);
+  object-fit: contain;
+}
+
+.lightboxClose {
+  top: 12px;
+  bottom: auto;
+}
+
+.lightboxCaption {
+  position: relative;
+  margin-top: 12px;
+}
+
+.frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Caption: 13px italic, grey, centred, 8px below */
+.caption {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 19px;
+  font-style: italic;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* 631×347, starting 43px left of the text column */
+.hero {
+  --figure-w: 631px;
+  --figure-h: 347px;
+  max-width: none;
+  margin-left: -43px;
+}
+
+.wide {
+  --figure-w: 826px;
+  --figure-h: 347px;
+  max-width: none;
+  margin-left: -150px;
+}
+
+/* ---------- Callout ("Goal") ---------- */
+
+/* #EFEFEF, r8, 10px padding, 10px gap; 25px emoji, 15px Medium text */
+.callout {
+  display: flex;
+  max-width: 560px;
+  align-items: center;
+  gap: 10px;
+  margin: 47px 0 57px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--thumb-bg);
+  line-height: 22px;
+  transition: background-color var(--theme-duration) var(--ease-out);
+}
+
+.emoji {
+  flex: none;
+  font-size: 25px;
+  line-height: 36px;
+}
+
+.calloutText {
+  font-weight: var(--weight-body);
+}
+
+/* ---------- Gallery ---------- */
+
+/*
+ * Runs from 120px left of the text column (--bleed, in the gap beside it)
+ * to the window's right edge (--to-edge, set by the page layout). The left
+ * end is a fade in that gap (hidden for the first 20px, fully visible from the
+ * text column), so a card sitting in the column is shown in full. Cards
+ * slide into it as the page scrolls (see Gallery.tsx); with reduced motion
+ * the row scrolls sideways by hand.
+ */
+.gallery {
+  --bleed: 120px;
+  width: calc(100% + var(--bleed) + var(--to-edge, 0px));
+  margin: 25px 0 0 calc(-1 * var(--bleed));
+  padding-left: var(--bleed);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 20px, #000 var(--bleed));
+  mask-image: linear-gradient(to right, transparent 20px, #000 var(--bleed));
+}
+
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+
+/* Moved by the page scroll: no sideways scrolling of its own. */
+.gallery[data-linked] {
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  gap: 21px;
+  padding-right: var(--to-edge, 0px);
+  will-change: transform;
+}
+
+.track .figure {
+  flex: none;
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .hero,
+  .wide {
+    --figure-w: 100%;
+    margin-left: 0;
+  }
+
+  .frame {
+    height: auto;
+    aspect-ratio: 501 / 298;
+  }
+
+  .hero .frame,
+  .wide .frame {
+    aspect-ratio: 631 / 347;
+  }
+
+  .figure[style] .frame {
+    height: var(--figure-h);
+    aspect-ratio: auto;
+  }
+
+  .track .figure {
+    --figure-w: min(501px, 80vw);
+    max-width: 80vw;
+  }
+
+  /* The expanded image gets as much of a small screen as it can. */
+  .lightbox {
+    padding: 12px;
+  }
+
+  .lightboxPanel {
+    padding: 56px 12px 16px;
+  }
+
+  .lightboxImage {
+    max-height: calc(100vh - 24px - 56px - 16px - 40px);
+  }
+
+  /* Only a 24px gap beside the column here: fade across it. */
+  .gallery {
+    --bleed: 24px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--bleed));
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--bleed));
+  }
+}

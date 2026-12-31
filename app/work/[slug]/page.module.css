@@ -1,0 +1,78 @@
+/*
+ * Figma: Work Internal page (1440). Sidebar at x127 (235 wide), text column
+ * at x447: a 1186px frame centred on the page, 85px between the columns.
+ * The title sits at y147 (84px below the header, as on Home).
+ * --to-edge: from the text column's right edge to the window's, for
+ * galleries that run off the page.
+ */
+.layout {
+  --to-edge: max(24px, (100vw - 1186px) / 2);
+  width: min(1186px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 84px 0 136px;
+}
+
+/* Case-study body: 15px on 25px lines (more open than Figma's 22px);
+   blank lines between blocks match. */
+.columns {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  column-gap: 85px;
+}
+
+.content {
+  --prose-line: 25px;
+  min-width: 0;
+}
+
+/* Text outside a <Section>: the same 566px measure */
+.content > p {
+  max-width: 566px;
+  font-weight: 400;
+}
+
+/* Title row: title (13px Medium, 501px column) and reading time, 5px apart */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.title {
+  flex: 0 1 501px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 16px;
+}
+
+/* Reading time: 14px BookOpen icon + "5 min", 13px grey */
+.readTime {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.readTime img {
+  display: block;
+}
+
+@media (max-width: 1100px) {
+  .columns {
+    display: block;
+  }
+
+  .layout {
+    --to-edge: max(24px, (100vw - 702px) / 2);
+    width: min(702px, calc(100% - 48px));
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    padding-top: 56px;
+  }
+}

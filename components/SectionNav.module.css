@@ -3,7 +3,35 @@
   gap: 24px;
 }
 
-.nav a[aria-current="page"],
-.nav a:hover {
+.tab {
+  position: relative;
+}
+
+.tab[aria-current="page"],
+.tab:hover {
   color: var(--text-muted);
+}
+
+/*
+ * Active-tab line (from the Kemdirim reference): 2px, light grey, its top
+ * 8px below the baseline, spanning the word. Grows in from the left.
+ */
+.tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--tab-line);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 350ms var(--ease-out), opacity 250ms var(--ease-out),
+    background-color var(--theme-duration) var(--ease-out);
+}
+
+.tab[aria-current="page"]::after {
+  opacity: 1;
+  transform: scaleX(1);
 }

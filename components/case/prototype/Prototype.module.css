@@ -1,0 +1,554 @@
+/*
+ * The Iteration 3 prototype: a gallery card that zooms open into a
+ * macOS-style desktop (wallpaper, menu bar, Dock) with the checkout in a window.
+ */
+
+/* A soft, Sequoia-like wallpaper: deep blue into violet, warm light at the bottom. */
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 55% at 18% 108%, rgba(255, 170, 96, 0.95) 0%, rgba(255, 170, 96, 0) 70%),
+    radial-gradient(60% 60% at 88% 100%, rgba(236, 80, 120, 0.9) 0%, rgba(236, 80, 120, 0) 70%),
+    radial-gradient(75% 65% at 78% 18%, rgba(120, 92, 240, 0.85) 0%, rgba(120, 92, 240, 0) 70%),
+    radial-gradient(65% 75% at 8% 12%, rgba(36, 98, 220, 0.95) 0%, rgba(36, 98, 220, 0) 72%),
+    linear-gradient(165deg, #142a78 0%, #3f2c95 42%, #a2407f 78%, #ee8a4c 100%);
+}
+
+/* Long soft bands of light across it, like the curves in the macOS wallpapers. */
+.wallpaper::before,
+.wallpaper::after {
+  content: "";
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.wallpaper::before {
+  top: 38%;
+  height: 46%;
+  background: radial-gradient(closest-side, rgba(255, 196, 150, 0.45), rgba(255, 196, 150, 0));
+  transform: rotate(-8deg);
+}
+
+.wallpaper::after {
+  top: 8%;
+  height: 40%;
+  background: radial-gradient(closest-side, rgba(150, 190, 255, 0.35), rgba(150, 190, 255, 0));
+  transform: rotate(6deg);
+}
+
+/* ---------- The window ---------- */
+
+.window {
+  display: block;
+  width: 442px;
+  height: 716px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.22),
+    0 22px 70px 4px rgba(0, 0, 0, 0.4),
+    0 6px 16px rgba(0, 0, 0, 0.18);
+  transform-origin: 50% 50%;
+}
+
+.window[hidden] {
+  display: none;
+}
+
+.titlebar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-bottom: 0.5px solid #e4e4e4;
+  background: #f6f6f6;
+}
+
+.title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #6e6e73;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.lights {
+  display: flex;
+  gap: 8px;
+}
+
+.lights > * {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+
+.red {
+  background: #ff5f57;
+  cursor: pointer;
+}
+
+.yellow {
+  background: #febc2e;
+  cursor: pointer;
+}
+
+.green {
+  background: #28c840;
+}
+
+/* The × and – show when the pointer is over the lights, as on a Mac. */
+.live .lights > button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: opacity 120ms ease;
+}
+
+.live .red::after {
+  background-image:
+    linear-gradient(45deg, transparent 45%, rgba(77, 0, 0, 0.75) 45% 55%, transparent 55%),
+    linear-gradient(-45deg, transparent 45%, rgba(77, 0, 0, 0.75) 45% 55%, transparent 55%);
+  background-size: 6px 6px;
+}
+
+.live .yellow::after {
+  background-image: linear-gradient(rgba(100, 60, 0, 0.75), rgba(100, 60, 0, 0.75));
+  background-size: 6px 1.2px;
+}
+
+.live .lights:hover > button::after,
+.live .lights > button:focus-visible::after {
+  opacity: 1;
+}
+
+.lights > button:focus-visible {
+  outline: 2px solid rgba(47, 128, 237, 0.8);
+  outline-offset: 1px;
+}
+
+/* ---------- The gallery card ---------- */
+
+.card {
+  isolation: isolate;
+}
+
+.open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.card .wallpaper {
+  z-index: -1;
+  border-radius: inherit;
+}
+
+/* The window, shrunk to fit the card (--k is set from the card's size). */
+.mini {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 442px;
+  height: 716px;
+  translate: -50% -50%;
+  scale: var(--k, 0.36);
+  transition: translate 400ms var(--ease-out);
+}
+
+.mini .window {
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.2),
+    0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.card:hover .mini {
+  translate: -50% calc(-50% - 4px);
+}
+
+/* While the desktop is open, the real window stands in for the miniature. */
+.card[data-open] .mini {
+  visibility: hidden;
+}
+
+.hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  transition: background-color 200ms ease;
+}
+
+.card:hover .hint {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.play {
+  width: 0;
+  height: 0;
+  border-left: 7px solid currentColor;
+  border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent;
+}
+
+.open:focus-visible {
+  outline: 2px solid var(--cursor, #2f80ed);
+  outline-offset: -3px;
+}
+
+/* ---------- The desktop ---------- */
+
+.desktop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  color: #fff;
+  font-family: var(--font-sans);
+}
+
+.desktop .wallpaper {
+  will-change: transform;
+}
+
+.menubar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  padding: 0 14px;
+  background: rgba(16, 18, 48, 0.22);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  backdrop-filter: blur(30px) saturate(1.6);
+  font-size: 13px;
+  line-height: 16px;
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.15);
+  white-space: nowrap;
+}
+
+.menuLeft,
+.menuRight {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.menuLeft strong {
+  font-weight: 600;
+}
+
+.menuLeft span {
+  opacity: 0.92;
+}
+
+.steps {
+  display: flex;
+  gap: 2px;
+}
+
+.stepDot {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.stepDot::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.stepDot:hover::before {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.stepDot[aria-current]::before {
+  background: #fff;
+  transform: scale(1.25);
+}
+
+.screenName {
+  min-width: 112px;
+  opacity: 0.85;
+}
+
+.done {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 4px 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.done:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.done kbd {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  font: inherit;
+  font-size: 11px;
+  line-height: 14px;
+  opacity: 0.9;
+}
+
+.stage {
+  position: absolute;
+  top: 28px;
+  bottom: 92px;
+  left: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+}
+
+.fit {
+  transform-origin: 50% 50%;
+}
+
+.live {
+  outline: none;
+}
+
+.screens {
+  position: relative;
+  width: 442px;
+  height: 688px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Moving between screens: the old one zooms past and fades, the new one
+   settles in from slightly smaller, like opening the next view. */
+.enter[data-dir="1"] {
+  animation: zoomIn 460ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.enter[data-dir="-1"] {
+  position: relative;
+  z-index: 2;
+  animation: zoomBackIn 460ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.leave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.leave[data-dir="1"] {
+  z-index: 2;
+  animation: zoomOut 360ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.leave[data-dir="-1"] {
+  animation: zoomBackOut 360ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes zoomOut {
+  to {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes zoomBackIn {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes zoomBackOut {
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+/* ---------- The Dock ---------- */
+
+.dockWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  backdrop-filter: blur(30px) saturate(1.6);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.4),
+    0 10px 30px rgba(0, 0, 0, 0.2);
+  pointer-events: auto;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition: transform 220ms var(--ease-out);
+}
+
+.tile:hover {
+  transform: translateY(-6px) scale(1.08);
+}
+
+/* Plain stand-ins for other apps. */
+.t1 {
+  background: linear-gradient(160deg, #6fd3ff, #2f80ed);
+}
+
+.t2 {
+  background: linear-gradient(160deg, #ffe27a, #ff9f43);
+}
+
+.t3 {
+  background: linear-gradient(160deg, #9fe6a0, #34b36b);
+}
+
+.t4 {
+  background: linear-gradient(160deg, #c9b6ff, #7f63db);
+}
+
+.divider {
+  width: 1px;
+  height: 40px;
+  margin: 0 2px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.app {
+  background: #fff;
+  cursor: pointer;
+}
+
+.app img {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+/* The running-app dot under the checkout's icon. */
+.app::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.app:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .menuLeft span,
+  .screenName {
+    display: none;
+  }
+
+  .menuRight {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .leave {
+    animation: none !important;
+  }
+
+  .mini {
+    transition: none;
+  }
+}

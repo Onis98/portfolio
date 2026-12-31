@@ -1,0 +1,117 @@
+/*
+ * Figma-style multiplayer cursor. The arrow's tip sits exactly on the
+ * pointer; the name tag hangs below and to the right. Colour: --cursor.
+ */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Fades on an inner layer, kept apart from the moving one. */
+.body {
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.cursor[data-visible] .body {
+  opacity: 1;
+}
+
+.arrow {
+  position: absolute;
+  /* the tip of the path is at (1.8, 1.8) */
+  top: -1.8px;
+  left: -1.8px;
+  display: block;
+  overflow: visible;
+  fill: var(--cursor);
+  stroke: #fff;
+  stroke-width: 1.25px;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.18));
+  transform-origin: 1.8px 1.8px;
+  transition: fill var(--theme-duration) var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.cursor[data-down] .arrow {
+  transform: scale(0.88);
+}
+
+.tag {
+  position: absolute;
+  top: 17px;
+  left: 13px;
+  box-sizing: content-box;
+  padding: 3px 7px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--cursor);
+  color: #fff;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  transform-origin: top left;
+  transition: background-color var(--theme-duration) var(--ease-out),
+    width 380ms var(--ease-out), opacity 180ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+/* Tucked away over the play button (its tooltip says Play / Pause), except
+   while the visitor is typing their name. */
+.cursor[data-compact]:not([data-editing]) .tag {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+/* Typing: the width keeps up with each letter. */
+.cursor[data-editing] .tag {
+  transition-duration: var(--theme-duration), 120ms, 180ms, 220ms;
+}
+
+.text {
+  display: inline-flex;
+  align-items: center;
+  white-space: pre; /* keep the spaces in a name being typed */
+  animation: text-in 320ms var(--ease-out) both;
+}
+
+@keyframes text-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* Blinking text caret. */
+.caret {
+  width: 1.5px;
+  height: 14px;
+  margin: 0 1px;
+  border-radius: 1px;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.placeholder {
+  opacity: 0.7;
+}
+
+/* Little key hints: ↵ while typing, / beside "Guest". */
+.key {
+  margin-left: 5px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 11px;
+  line-height: 14px;
+}

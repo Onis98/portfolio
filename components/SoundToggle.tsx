@@ -1,109 +1,67 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AmbientPiano } from "@/lib/ambientPiano";
+import { JazzPiano } from "@/lib/jazzPiano";
+import { soundState } from "@/lib/soundState";
+import { SoundWave } from "./SoundWave";
 import styles from "./SoundToggle.module.css";
 
-const STORAGE_KEY = "sound";
-const UNLOCK_EVENTS = ["pointerdown", "keydown", "touchend"] as const;
-
 /**
- * "Sound:" — a soft ambient piano that starts as the site loads.
- * Browsers only allow audio after the visitor's first click, tap or key press,
- * so if autoplay is blocked it starts on that first interaction instead.
+ * "Sound:", the waveform, and a play/pause button for a soft, generated jazz
+ * piano (lib/jazzPiano.ts). Nothing plays until the visitor presses play;
+ * until then the cursor's name tag invites them to ("Play sound").
  */
 export function SoundToggle() {
-  const [enabled, setEnabled] = useState(true);
   const [playing, setPlaying] = useState(false);
-  const pianoRef = useRef<AmbientPiano | null>(null);
-  const enabledRef = useRef(enabled);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-
-  enabledRef.current = enabled;
+  const pianoRef = useRef<JazzPiano | null>(null);
 
   useEffect(() => {
-    const piano = new AmbientPiano();
-    pianoRef.current = piano;
-
-    let saved: string | null = null;
-    try {
-      saved = localStorage.getItem(STORAGE_KEY);
-    } catch {}
-    const initial = saved !== "off";
-    enabledRef.current = initial;
-    setEnabled(initial);
-
-    const tryStart = async () => {
-      if (!enabledRef.current) return;
-      const ok = await piano.start();
-      setPlaying(ok);
-      if (ok) removeUnlock();
-    };
-
-    // First interaction anywhere (except the toggle itself, which handles its own click).
-    const onUnlock = (e: Event) => {
-      if (buttonRef.current?.contains(e.target as Node)) return;
-      void tryStart();
-    };
-    const removeUnlock = () =>
-      UNLOCK_EVENTS.forEach((type) => document.removeEventListener(type, onUnlock, true));
-    UNLOCK_EVENTS.forEach((type) => document.addEventListener(type, onUnlock, true));
-
-    // Pause when the tab is hidden, resume when it comes back.
-    const onVisibility = () => {
-      if (document.hidden) {
-        piano.stop();
-        setPlaying(false);
-      } else {
-        void tryStart();
-      }
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-
-    void tryStart(); // works if the browser allows autoplay
-
     return () => {
-      removeUnlock();
-      document.removeEventListener("visibilitychange", onVisibility);
-      piano.dispose();
+      pianoRef.current?.dispose();
       pianoRef.current = null;
+      soundState.set(false);
     };
   }, []);
 
   const toggle = async () => {
-    const piano = pianoRef.current;
-    if (!piano) return;
-
-    // Enabled but still silent (autoplay was blocked): this click starts it.
-    const next = enabled && playing ? false : true;
-    setEnabled(next);
-    enabledRef.current = next;
-    try {
-      localStorage.setItem(STORAGE_KEY, next ? "on" : "off");
-    } catch {}
-
-    if (next) {
-      setPlaying(await piano.start());
-    } else {
+    const piano = (pianoRef.current ??= new JazzPiano());
+    if (playing) {
       piano.stop();
       setPlaying(false);
+      soundState.set(false);
+      return;
     }
+    const started = await piano.start();
+    setPlaying(started);
+    soundState.set(started);
   };
 
   return (
-    <button
-      ref={buttonRef}
-      type="button"
-      className={styles.toggle}
-      aria-pressed={enabled && playing}
-      data-enabled={enabled || undefined}
-      data-playing={playing || undefined}
-      onClick={toggle}
-    >
-      Sound:
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/icons/sound.svg" width={7} height={11} alt="" />
-      <span className="visually-hidden">{playing ? "on" : "off"}</span>
-    </button>
+    <div className={styles.sound} data-enabled={playing || undefined}>
+      <span aria-hidden="true">Sound:</span>
+      <SoundWave className={styles.wave} playing={playing} enabled={playing} />
+      <button
+        type="button"
+        className={styles.control}
+        aria-label={playing ? "Pause" : "Play"}
+        data-playing={playing || undefined}
+        data-cursor-compact
+        onClick={() => void toggle()}
+      >
+        <svg className={styles.play} width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+          <path
+            d="M4.5 2.9v8.2c0 .6.66.97 1.17.65l6.36-4.1a.77.77 0 0 0 0-1.3L5.67 2.25a.77.77 0 0 0-1.17.65Z"
+            fill="currentColor"
+          />
+        </svg>
+        <svg className={styles.pause} width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+          <rect x="3.5" y="2.5" width="2.6" height="9" rx="0.9" fill="currentColor" />
+          <rect x="7.9" y="2.5" width="2.6" height="9" rx="0.9" fill="currentColor" />
+        </svg>
+        <span className={styles.tooltip} aria-hidden="true">
+          {playing ? "Pause" : "Play"}
+        </span>
+      </button>
+    </div>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { THEMES, THEME_STORAGE_KEY, type ThemeId } from "@/lib/theme";
+import { THEMES, isAuraTheme, type ThemeId } from "@/lib/theme";
+import { Aura } from "./Aura";
 import styles from "./ThemePicker.module.css";
 
 /* eslint-disable @next/next/no-img-element */
@@ -9,19 +10,14 @@ import styles from "./ThemePicker.module.css";
 /**
  * Figma "Component 1" — Default / Hover / Clicked.
  * The button and panel surfaces are CSS (measured from the Figma SVGs) so
- * they can turn to frosted glass in the Purple and Slate themes; the gradient
- * orb and the four swatches are the exported Figma ellipses.
+ * they can turn to frosted glass in the Purple and Slate themes; the Palette
+ * icon and the Light/Dark/Purple/Slate swatches are exported from Figma.
  */
 export function ThemePicker() {
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<ThemeId>("light");
   const rootRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
-
-  useEffect(() => {
-    const current = document.documentElement.dataset.theme as ThemeId | undefined;
-    if (current && THEMES.some((t) => t.id === current)) setTheme(current);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -42,26 +38,29 @@ export function ThemePicker() {
   const choose = (id: ThemeId) => {
     setTheme(id);
     document.documentElement.dataset.theme = id;
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, id);
-    } catch {}
-    setOpen(false);
+    // Let the selection ring show for a beat, then slide the tray back in.
+    window.setTimeout(() => setOpen(false), 180);
   };
 
   return (
     <div ref={rootRef} className={styles.picker} data-open={open || undefined}>
       <div id={panelId} className={styles.panel} role="group" aria-label="Theme" inert={!open}>
         <div className={styles.track}>
-          {THEMES.map((t) => (
+          {THEMES.map((t, i) => (
             <button
               key={t.id}
               type="button"
               className={styles.swatch}
               aria-label={`${t.label} theme`}
               aria-pressed={theme === t.id}
+              style={{ "--from-end": THEMES.length - 1 - i } as React.CSSProperties}
               onClick={() => choose(t.id)}
             >
-              <img src={`/icons/swatch-${t.id}.svg`} width={18} height={18} alt="" />
+              {isAuraTheme(t.id) ? (
+                <Aura variant={t.id} className={styles.aura} />
+              ) : (
+                <img src={`/icons/swatch-${t.id}.svg`} width={18} height={18} alt="" />
+              )}
             </button>
           ))}
         </div>
@@ -75,7 +74,7 @@ export function ThemePicker() {
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
       >
-        <img src="/icons/theme-orb.svg" width={18} height={18} alt="" />
+        <img src="/icons/palette.svg" width={18} height={18} alt="" />
       </button>
     </div>
   );

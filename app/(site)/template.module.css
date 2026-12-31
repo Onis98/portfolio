@@ -1,4 +1,0 @@
-.fade {
-  animation: fade-up var(--fade-duration) var(--ease-out) both;
-  animation-delay: 80ms;
-}

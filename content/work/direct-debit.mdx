@@ -1,0 +1,158 @@
+{/*
+  Paga Direct Debit case study (Figma: Work Internal page).
+
+  Write it like a document. Available without importing:
+    <Intro>…</Intro>                 short summary under the title
+    <Section title="…">…</Section>     a titled part; its title goes in the sidebar
+    <Figure />                       image block (grey placeholder until it has a src)
+      size="hero"                    631×347, 43px left of the text
+      size="wide"                    826×347, 150px left of the text
+      height={102}                   a different height
+      width={380}                    a narrower figure
+      ratio="1178 / 772"             keep the image's shape (no cropping)
+      fit="contain" expand           whole image, smaller, with an expand button
+      priority                       load at once (only the first figure on the page)
+      caption="…"                    grey italic caption underneath
+      src="/images/…" alt="…"        the real image (put files in public/images)
+      video="/videos/…" poster="…"    a silent looping recording (files in public/videos)
+    <Callout emoji="🥅">…</Callout>   the grey "Goal" box
+    <Gallery>…</Gallery>             figures in a row that scrolls sideways
+  *italic* gives the grey italic; [text](url) gives the underlined link;
+  "- " starts a bulleted list.
+
+  title: shown at the top (the work list on Home keeps "Direct Debit").
+  readTime: leave it out to have it estimated from the text.
+*/}
+
+export const title = "Paga Direct Debit";
+export const readTime = "5 min";
+
+<Intro>
+I redesigned the Direct Debit setup in Paga Checkout, which lets merchants collect recurring payments from a customer’s bank account. New customers now finish in 4 screens instead of 6; returning customers in 2 taps.
+</Intro>
+
+<Figure
+  size="hero"
+  priority
+  video="/videos/direct-debit.mp4"
+  poster="/videos/direct-debit-poster.jpg"
+  alt="Screen recording of the redesigned Direct Debit setup, from the entry screen to the success screen"
+/>
+
+<Section title="Problem">
+
+Customers gave bank access without knowing what they agreed to, through a long, error-prone flow. There was no explanation, limit or end date up front, and setup took 5 screens, 5 taps and about 9 fields, with the address and account number asked before the bank. The transfer step showed a “₦50 – ₦100” range and named the wrong account, and success said “Money sent!” before the bank had approved anything.
+
+<Figure
+  size="hero"
+  video="/videos/direct-debit-problem.mp4"
+  poster="/videos/direct-debit-problem-poster.jpg"
+  alt="Screen recording of the Direct Debit setup flow, from the entry screen to the confirmation screen"
+/>
+
+<Callout emoji="🥅">Goal: Understand, authorise and activate a Direct Debit in fewer steps, without mistakes.</Callout>
+
+</Section>
+
+<Section title="Customer Engagement">
+
+Customers and merchants told us the flow failed on understanding and effort, not technology. Returning customers re-entered details Paga already had, many didn’t know what Direct Debit was so they hesitated or left, and vague transfer amounts led to payments from the wrong account.
+
+This set three requirements: explain first, cut actions for new and returning customers, and make every screen self-explanatory.
+
+</Section>
+
+<Section title="Iterations">
+
+Three rounds, each removing steps and adding clarity.
+
+<Gallery>
+  <Figure
+    src="/images/direct-debit-iteration-1.webp"
+    fit="contain"
+    expand
+    caption="Iteration 1: An explainer screen up front, with the code entered inline on the details page."
+    alt="Iteration 1: seven screens, from the explainer to “You are all set”, with the code entered inline on the details page"
+  />
+  <Figure
+    src="/images/direct-debit-iteration-2.webp"
+    fit="contain"
+    expand
+    caption="Iteration 2: Code entry moved into a bottom sheet so customers stay focused."
+    alt="Iteration 2: seven screens, with code entry in a bottom sheet"
+  />
+  <Figure
+    src="/images/direct-debit-iteration-3.webp"
+    fit="contain"
+    expand
+    caption="Iteration 3: Details and bank on one page, cutting the flow from 7 screens to 5."
+    alt="Iteration 3: five screens, with details and bank on one page"
+  />
+</Gallery>
+
+</Section>
+
+<Section title="Final draft">
+
+<Figure
+  size="hero"
+  video="/videos/direct-debit-final.mp4"
+  poster="/videos/direct-debit-final-poster.jpg"
+  alt="Screen recording of the final Direct Debit setup, from the entry screen to “You are all set”"
+/>
+
+The version in production takes a new customer from “Get started” to a live Direct Debit request in four screens and three taps.
+
+- Entry point: what Direct Debit is, the limit, the end date and 3 steps.
+- Confirm it’s you: email, phone, bank, account number and address on one page; account name confirmed instantly.
+- Enter your code: SMS code in a bottom sheet that checks itself, with email as a fallback.
+- Transfer to authorize: amount, account number to copy, account name, bank, and the exact account to send from.
+- You are all set: summary, reference, “awaiting bank approval” and an automatic return to the merchant.
+
+</Section>
+
+<Section title="Existing user">
+
+Customers who have set up a Direct Debit with Paga before finish in 2 taps, with no form and no transfer. The entry screen recognises them and shows only their masked saved account. One tap sends a code to their saved phone, and after verifying they see their already-confirmed bank account preselected, so a single Proceed creates the mandate. “Not you?” takes anyone else to the full new-customer flow, and choosing a different account brings back the bank form and the authorisation transfer.
+
+<Figure
+  size="hero"
+  video="/videos/direct-debit-returning.mp4"
+  poster="/videos/direct-debit-returning-poster.jpg"
+  alt="Screen recording of the returning-customer flow, from the saved-account entry screen to “You are all set”"
+/>
+
+</Section>
+
+<Section title="Feedback">
+
+Product review shaped the final design:
+
+- Generic wording: “Transfer to authorize”, since amounts vary by merchant.
+- Legible transfer details: easy to read and copy into a bank app.
+- No “Change account details”: a mandate can’t change once sent to NIBSS.
+- No separate checking screen: a spinner on the button is enough.
+- Full account number: masking it added doubt, not security.
+
+<Figure
+  src="/images/direct-debit-feedback.jpg"
+  width={380}
+  ratio="1178 / 772"
+  caption="After release, our general manager shared this note on the optimised UI with the team."
+  alt="Slack message titled “Feedback on Direct Debit Optimised UI”, quoting: “the new UI is really nice, well done to you and the team that work on it”"
+/>
+
+</Section>
+
+<Section title="Learnings">
+
+Payment UX is shaped as much by the rails underneath as by the screens on top.
+
+- Learn constraints early: NIBSS rules changed which actions I could offer.
+- Fewer screens isn’t less effort: order and feedback mattered more than screen count.
+- Masking isn’t security: clarity can beat caution.
+- Write for the variable case: fixed amounts in copy break fast.
+- Be honest about status: “awaiting bank approval” builds trust.
+- Prototype to settle debates: people feel the flow instead of imagining it.
+
+</Section>

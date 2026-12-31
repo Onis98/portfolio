@@ -1,0 +1,90 @@
+/*
+ * Figma: Work Internal page › Frame 19. The arrow sits 73px below the title
+ * (x127, y220 at 1440); the contents follow 24px below it.
+ */
+.sidebar {
+  position: sticky;
+  top: 40px;
+  align-self: start;
+  margin-top: 73px;
+}
+
+/*
+ * Back: the 16px ArrowUUpLeft icon, with a 24px hit area. Hover lays a soft
+ * chip behind it and nudges the arrow left; pressing shrinks it slightly.
+ */
+.back {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  margin: -4px;
+  place-items: center;
+  border-radius: 6px;
+  transition: background-color 200ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.arrow {
+  display: block;
+  filter: invert(var(--icon-invert));
+  transition: transform 250ms var(--ease-out), filter var(--theme-duration) var(--ease-out);
+}
+
+.back:hover {
+  background: var(--chip-bg);
+}
+
+.back:hover .arrow {
+  transform: translateX(-2px);
+}
+
+.back:active {
+  transform: scale(0.92);
+}
+
+/* Contents: 13px, 16px apart */
+.toc {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  width: max-content;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 16px;
+  transition: color 200ms var(--ease-out);
+}
+
+/* Hover: the label darkens */
+.item:hover {
+  color: var(--text);
+}
+
+/* Clicked / in view: dark */
+.item[aria-current] {
+  color: var(--text);
+}
+
+.text {
+  transition: opacity 150ms var(--ease-out);
+}
+
+.item:active .text {
+  opacity: 0.6;
+}
+
+@media (max-width: 1100px) {
+  .sidebar {
+    position: static;
+    margin: 0 0 32px;
+  }
+
+  .toc {
+    display: none;
+  }
+}

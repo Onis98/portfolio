@@ -1,0 +1,770 @@
+/*
+ * Iteration 3 of the Direct Debit setup, from Figma (Checkout Demo, 8101:7285).
+ * One 442×688 checkout window; type is Geist, as in the design.
+ */
+
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 442px;
+  height: 688px;
+  background: #fff;
+  color: #414141;
+  font-family: var(--font-geist), "Geist", system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+.screen p,
+.screen h3,
+.screen dl,
+.screen dd,
+.screen ul {
+  margin: 0;
+  padding: 0;
+}
+
+.screen img {
+  display: block;
+  flex: none;
+}
+
+.screen strong {
+  font-weight: 500;
+}
+
+/* ---------- Header and footer ---------- */
+
+.header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 65px;
+  padding: 12px 24px;
+  border: 0.5px solid #f2f2f2;
+  background: #fff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 259px;
+}
+
+.brandInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.brandName {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #414141;
+}
+
+.secure {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #939598;
+  white-space: nowrap;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.close:hover {
+  background: #f2f2f2;
+}
+
+.footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 12px 24px;
+  background: #f7f7f7;
+}
+
+.paga {
+  object-fit: cover;
+}
+
+.footerLinks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 1px 0;
+  color: #515568;
+}
+
+/* ---------- Shared pieces ---------- */
+
+.body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 40px;
+  background: #f26522;
+  filter: drop-shadow(0 0 6px #f2931e6b);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  text-shadow: 0 1px 0 #0000001a;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.button:hover {
+  background: #e65c1a;
+}
+
+/* Figma: "Buttons" changes to its Pressed variant on press. */
+.button:active {
+  background: #d65314;
+  transform: scale(0.985);
+}
+
+.button:focus-visible {
+  outline: 2px solid #2f80ed;
+  outline-offset: 2px;
+}
+
+.link {
+  color: #515568;
+  text-decoration: underline;
+  text-underline-position: from-font;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.stepHead {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stepRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stepTitle {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: #231f20;
+}
+
+.step {
+  width: 64px;
+  color: #5cb85c;
+  text-align: center;
+}
+
+.stepText {
+  font-size: 14px;
+  line-height: 20px;
+  color: #515568;
+}
+
+.rule {
+  flex: none;
+  height: 0.5px;
+  background: #f2f2f2;
+}
+
+.pad {
+  padding: 0 24px;
+}
+
+/* ---------- 1. Entry point ---------- */
+
+.entryBody {
+  padding: 24px 24px 0;
+}
+
+.entryTop {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero {
+  position: relative;
+  height: 113px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #2f80ed;
+}
+
+/* The white tiles, flipped sideways and faded out by the design's radial mask. */
+.tiles {
+  position: absolute;
+  left: 234.16px;
+  top: -33.45px;
+  display: grid;
+  grid-template-columns: repeat(10, 40.412px);
+  gap: 2.309px;
+  width: 424.907px;
+  transform: scaleX(-1);
+  -webkit-mask: url("/prototypes/direct-debit/pattern-mask.svg") -16.165px -11.547px / 457.237px 224px no-repeat;
+  mask: url("/prototypes/direct-debit/pattern-mask.svg") -16.165px -11.547px / 457.237px 224px no-repeat;
+}
+
+.tiles span {
+  width: 40.412px;
+  height: 40.412px;
+  border: 0.577px solid #f2f2f2;
+  border-radius: 4.619px;
+  background: #fff;
+}
+
+.heroTitle {
+  position: absolute;
+  left: 19px;
+  top: 23px;
+  width: 320px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.heroText {
+  position: absolute;
+  left: 19px;
+  top: 52px;
+  width: 243px;
+  color: #fff;
+}
+
+.bankIcon {
+  position: absolute;
+  left: 285px;
+  top: 14px;
+  width: 85px;
+  height: 85px;
+  overflow: hidden;
+  border-radius: 115px;
+  background: #fff;
+  box-shadow: 0 3px 8px 0 #0b3e83;
+}
+
+.bankIcon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 -6px 6px 0 #cde1fc;
+}
+
+.bankIcon img {
+  position: absolute;
+  left: 17px;
+  top: 15px;
+}
+
+.limits {
+  display: flex;
+  align-items: center;
+  gap: 29px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+
+.limit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.limit:first-child > div {
+  width: 135px;
+}
+
+.limit:last-child {
+  width: 151px;
+}
+
+.stripes {
+  flex: none;
+  width: 4px;
+  height: 22px;
+  border-radius: 10px;
+  background: repeating-linear-gradient(127.35deg, #939598 0 3.35px, transparent 3.35px 5.35px);
+}
+
+.limitLabel {
+  color: #939598;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+.limitValue {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  height: 21px;
+  overflow: visible;
+  color: #414141;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dashed {
+  margin-top: 32px;
+}
+
+.how {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  /* The design's 156px block: dashed line at the top, list at the bottom. */
+  margin-top: 23px;
+}
+
+.howChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px 1px 2px;
+  border-radius: 120px;
+  background: #f7f7f7;
+  color: #515568;
+}
+
+.howIcon,
+.howItemIcon {
+  display: grid;
+  place-items: center;
+  border-radius: 120px;
+}
+
+.howIcon {
+  width: 22px;
+  height: 22px;
+  background: #fff;
+}
+
+.howItemIcon {
+  width: 24px;
+  height: 24px;
+}
+
+.howList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+}
+
+.howList li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #414141;
+}
+
+.entryBody .actions {
+  margin-top: 25px;
+}
+
+/* ---------- 2. Your details ---------- */
+
+.detailsBody {
+  flex: 1;
+  gap: 16px;
+  padding: 21px 24px;
+  overflow: hidden;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field + .field {
+  margin-top: 8px;
+}
+
+.field:nth-child(n + 4) {
+  margin-top: 16px;
+}
+
+.label {
+  color: #414141;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.required {
+  color: #cf0000;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 0.5px solid #d9d9d9;
+  border-radius: 8px;
+  background: #fff;
+  color: #414141;
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input::placeholder,
+.select > span {
+  color: #939598;
+  opacity: 1;
+}
+
+.account::placeholder {
+  color: #98a2b3;
+}
+
+/* Figma: the input fields change to their Hover variant on hover. */
+.input:hover,
+.phone:hover .country {
+  border-color: #939598;
+}
+
+.input:focus {
+  border-color: #2f80ed;
+  box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.12);
+}
+
+.select {
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.phone {
+  display: flex;
+  align-items: center;
+}
+
+.country {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 82px;
+  padding: 12px 16px 12px 8px;
+  border: 0.5px solid #d9d9d9;
+  border-radius: 8px 0 0 8px;
+  background: #fff;
+  color: #515568;
+  transition: border-color 150ms ease;
+}
+
+.country img:last-child {
+  margin-left: 4px;
+}
+
+.flag {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+  border: 0.421px solid #fff;
+  border-radius: 44.444px;
+  background: #fff;
+  box-shadow: 0 0.632px 3.368px 0 #00000033;
+}
+
+.flag img {
+  position: absolute;
+  left: -4.42px;
+  top: -1.42px;
+}
+
+.phoneInput {
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+/* The Proceed button floats over the bottom of the form, as in the design. */
+.floating {
+  position: absolute;
+  left: 24px;
+  top: 561px;
+  width: 394px;
+}
+
+/* ---------- 3. One time transfer ---------- */
+
+.transferBody {
+  flex: 1;
+  padding-top: 21px;
+}
+
+.transferTop {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 101px;
+}
+
+.transferTop > .pad:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 88px;
+}
+
+.transferDetails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  height: 238px;
+}
+
+.meta {
+  width: 100%;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+
+.meta > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border-bottom: 1.5px solid #fff;
+}
+
+.meta > div:last-child {
+  border-bottom: 0;
+}
+
+.meta dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #515568;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.meta dd {
+  color: #414141;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.copyRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  border: 0.5px solid #d9d9d9;
+  border-radius: 4px;
+  background: #fff;
+  color: #515568;
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.copy:hover {
+  border-color: #939598;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 20px;
+  border-radius: 8px;
+  background: #eaf2fd;
+  color: #1c4d8e;
+}
+
+.gtb {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+  border-radius: 29.867px;
+  background: #fff;
+}
+
+.gtb img {
+  position: absolute;
+  left: 5.89px;
+  top: 5.89px;
+  object-fit: cover;
+}
+
+.why {
+  display: flex;
+  gap: 4px;
+  height: 18px;
+}
+
+/* ---------- 4. Mandate created ---------- */
+
+.doneBody {
+  flex: 1;
+  justify-content: center;
+  gap: 16px;
+  padding: 18px 24px;
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 338px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.check {
+  object-fit: cover;
+}
+
+.doneTitle {
+  margin-bottom: 4px !important;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  color: #231f20;
+}
+
+.doneText {
+  font-size: 14px;
+  line-height: 20px;
+  color: #515568;
+}
+
+.summary {
+  margin-bottom: 16px !important;
+}
+
+.summary dt {
+  font-weight: 400;
+}
+
+.summary dd {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.per {
+  color: #515568;
+  font-weight: 400;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: 16px;
+  background: #fff;
+  color: #913d14 !important;
+  font-weight: 400 !important;
+}
+
+.redirect {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #515568;
+}
+
+.spin {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 2.4s;
+  }
+}

@@ -1,6 +1,6 @@
-import styles from "./template.module.css";
+import { Reveal } from "@/components/Reveal";
 
-/** Remounts on every navigation, so each section fades in. */
+/** Remounts on every navigation, so each section plays the reveal. */
 export default function SectionTemplate({ children }: { children: React.ReactNode }) {
-  return <div className={styles.fade}>{children}</div>;
+  return <Reveal>{children}</Reveal>;
 }
